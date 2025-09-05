@@ -1,6 +1,7 @@
 package com.grpc.client;
 
 import com.grpc.GreeterGrpc;
+import com.grpc.HelloReply;
 import com.grpc.HelloRequest;
 import com.grpc.HelloResponse;
 import io.grpc.ManagedChannel;
@@ -23,7 +24,7 @@ public class GreeterClient {
 
     public String sayHello(String name) {
         HelloRequest request = HelloRequest.newBuilder().setName(name).build();
-        HelloResponse response = blockingStub.sayHello(request);
+        HelloReply response = blockingStub.sayHello(request);
         return response.getMessage();
     }
 }
